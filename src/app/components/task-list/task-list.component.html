@@ -1,0 +1,34 @@
+<div class="task-list-container">
+  <div class="task-list-header">
+    <h1>Список завдань</h1>
+    <button mat-raised-button color="primary" (click)="openDialog()">Додати завдання</button>
+  </div>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Фільтр за статусом</mat-label>
+    <mat-select (selectionChange)="onSelected($event)">
+      <mat-option value="">Всі</mat-option>
+      <mat-option *ngFor="let s of taskStatusOptions" [value]="s">{{ s }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Пошук (назва, опис, автор)</mat-label>
+    <input matInput [formControl]="filterControl" placeholder="Пошук (назва, опис, автор)" />
+  </mat-form-field>
+
+  <mat-progress-spinner *ngIf="hasLoading" mode="indeterminate" diameter="40" class="spinner"></mat-progress-spinner>
+
+  <div class="task-list">
+    @if (myTasks$ | async; as data) {
+      @for (task of data; track task.id; let index = $index) {
+        <app-task-item
+          [task]="task"
+          (taskEdited)="editTask()"
+        ></app-task-item>
+      } @empty {
+        <p>Завдання відсутні</p>
+      }
+    }
+  </div>
+</div>

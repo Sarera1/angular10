@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Завдання RxJS",
+      "description": "Додамо опис",
+      "dueDate": "2026-12-31",
+      "assignee": "Іванов Іван",
+      "status": "TODO"
+    },
+    {
+      "id": "3",
+      "title": "Тестування компонентів",
+      "description": "Написати unit-тести",
+      "dueDate": "2026-12-31",
+      "assignee": "Сидоров Сидір",
+      "status": "DONE"
+    },
+    {
+      "id": "vYhlRQUz7hU",
+      "title": "4124",
+      "description": "124124",
+      "dueDate": "4222-12-14",
+      "assignee": "4124124",
+      "status": "TODO"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

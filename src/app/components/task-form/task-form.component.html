@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>{{ editMode ? 'Редагувати завдання' : 'Нове завдання' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="taskForm" class="task-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Назва</mat-label>
+      <input matInput formControlName="title" />
+      <mat-error *ngIf="taskForm.get('title')?.hasError('required')">Поле обов'язкове</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Опис</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+      <mat-error *ngIf="taskForm.get('description')?.hasError('forbiddenWord')">
+        Опис містить заборонене слово: {{ taskForm.get('description')?.getError('forbiddenWord')?.word }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Дата виконання</mat-label>
+      <input matInput formControlName="dueDate" type="date" />
+      <mat-error *ngIf="taskForm.get('dueDate')?.hasError('required')">Поле обов'язкове</mat-error>
+      <mat-error *ngIf="taskForm.get('dueDate')?.hasError('pastDate')">Дата не може бути в минулому</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Виконавець</mat-label>
+      <input matInput formControlName="assignee" />
+      <mat-error *ngIf="taskForm.get('assignee')?.hasError('required')">Поле обов'язкове</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Статус</mat-label>
+      <mat-select formControlName="status">
+        <mat-option *ngFor="let s of taskStatusOptions" [value]="s">{{ s }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Скасувати</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="taskForm.invalid">
+    {{ editMode ? 'Зберегти' : 'Створити' }}
+  </button>
+</mat-dialog-actions>
